@@ -2366,7 +2366,7 @@ body {
 }
 
 .header-right {
-  display: flex;
+  display: none;
 }
 
 .header-kicker .brand-serif {
