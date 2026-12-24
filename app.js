@@ -29,40 +29,6 @@
     scooter: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/><path d="M9 17.5h4.5l2-6.5h-4"/><path d="M15.5 11L13.5 6.5H10"/><path d="M5 12h6l2 5.5"/></svg>`
   };
 
-  // ---- Map Route Presets (styled Yogyakarta map matching color palette) ----
-  const MAP_PRESETS = {
-    palagan: {
-      roadLabel: 'Jl. Palagan Tentara Pelajar',
-      destX: 300, destY: 50,
-      storeX: 98, storeY: 132,
-      path: 'M 98 132 C 135 122, 162 110, 195 96 C 232 82, 265 68, 300 50'
-    },
-    mejing: {
-      roadLabel: 'Jl. Ring Road Barat · Mejing',
-      destX: 74, destY: 62,
-      storeX: 300, storeY: 138,
-      path: 'M 300 138 C 248 128, 200 112, 162 96 C 122 80, 96 72, 74 62'
-    },
-    pogung: {
-      roadLabel: 'Jl. Kaliurang · Pogung Lor',
-      destX: 222, destY: 52,
-      storeX: 112, storeY: 126,
-      path: 'M 112 126 L 154 114 C 180 106, 196 84, 222 52'
-    },
-    sonosewu: {
-      roadLabel: 'Jl. Wates · Sonosewu Baru',
-      destX: 288, destY: 146,
-      storeX: 108, storeY: 54,
-      path: 'M 108 54 C 148 70, 178 100, 212 120 C 236 135, 262 142, 288 146'
-    },
-    bantul: {
-      roadLabel: 'Jl. Bantul KM 6',
-      destX: 294, destY: 152,
-      storeX: 118, storeY: 44,
-      path: 'M 118 44 C 144 82, 192 92, 224 118 C 248 138, 272 148, 294 152'
-    }
-  };
-
   // ---- Application State ----
   const state = {
     orders: loadOrders(),
@@ -290,48 +256,14 @@
     }, 2800);
   }
 
-  // ---- Styled Yogyakarta Route Map SVG ----
+  // ---- Map Placeholders ----
   function renderRouteMap(order, showDistance = true) {
-    const p = MAP_PRESETS[order.mapPreset] || MAP_PRESETS.palagan;
     return `
-      <div class="map-card">
-        <svg class="map-svg" viewBox="0 0 380 196" role="img" aria-label="Peta rute pengantaran ke ${escapeHtml(order.address)}">
-          <!-- Warm Cream Base -->
-          <rect width="380" height="196" fill="#eff1ea"/>
-          <!-- Park / Green blocks -->
-          <path d="M 0 0 L 90 0 L 72 60 L 0 42 Z" fill="#d7dbd1"/>
-          <path d="M 270 112 L 380 96 L 380 196 L 245 196 Z" fill="#dfe4d7"/>
-          <rect x="132" y="136" width="66" height="40" rx="8" fill="#e6e4d9"/>
-          <rect x="24" y="88" width="54" height="46" rx="6" fill="#e6e4d9"/>
-          <rect x="260" y="16" width="84" height="50" rx="6" fill="#e6e4d9"/>
-          <!-- Secondary Roads -->
-          <path d="M 0 92 L 380 78" stroke="#fefefd" stroke-width="8" stroke-linecap="round"/>
-          <path d="M 164 0 L 188 196" stroke="#fefefd" stroke-width="9" stroke-linecap="round"/>
-          <path d="M 48 196 L 122 0" stroke="#fefefd" stroke-width="6" stroke-linecap="round"/>
-          <path d="M 244 0 L 312 196" stroke="#fefefd" stroke-width="6" stroke-linecap="round"/>
-          <!-- Ring road subtle curve -->
-          <path d="M -10 158 Q 190 138 390 162" fill="none" stroke="#e6ddc9" stroke-width="10"/>
-          <!-- Dashed Grid Label Hint -->
-          <text x="190" y="186" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700" fill="#7f8c6a" letter-spacing="0.06em">${escapeHtml(p.roadLabel.toUpperCase())}</text>
-          <!-- Active Route Halo -->
-          <path d="${p.path}" fill="none" stroke="#fefefd" stroke-width="10" stroke-linecap="round"/>
-          <!-- Active Route Stroke -->
-          <path d="${p.path}" fill="none" stroke="#1e3b2f" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="9 6"/>
-          <!-- Origin Marker: Doux Paradis -->
-          <g transform="translate(${p.storeX}, ${p.storeY})">
-            <circle r="13" fill="#c8b48a" opacity="0.45"/>
-            <circle r="8" fill="#1e3b2f" stroke="#fefefd" stroke-width="2.5"/>
-            <rect x="-42" y="12" width="84" height="19" rx="9.5" fill="#1e3b2f"/>
-            <text x="0" y="25" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="800" fill="#f5f0e6">DOUX PARADIS</text>
-          </g>
-          <!-- Destination Pin -->
-          <g transform="translate(${p.destX}, ${p.destY})">
-            <circle r="16" fill="#7f8c6a" opacity="0.32"/>
-            <path d="M0 -22 C-9 -22 -15 -15 -15 -7 C-15 4 0 16 0 16 C0 16 15 4 15 -7 C15 -15 9 -22 0 -22 Z" fill="#1e3b2f" stroke="#fefefd" stroke-width="2.5"/>
-            <circle cy="-7" r="5" fill="#c8b48a"/>
-          </g>
-        </svg>
-        <div class="map-route-chip">${ICONS.nav}<span>${escapeHtml(order.district)}</span></div>
+      <div class="map-card ${showDistance ? 'map-card--detail' : 'map-card--active'}" role="img" aria-label="Peta ${showDistance ? `tujuan pengantaran ke ${escapeHtml(order.address)}` : 'lokasi pengantaran'}">
+        ${showDistance
+          ? '<div class="map-placeholder-label">PETA</div>'
+          : `<div class="map-placeholder-pin">${ICONS.pin}</div>`
+        }
         ${showDistance ? `
           <div class="map-distance-badge">
             <div class="map-distance-val">${escapeHtml(order.distanceKm)}</div>
@@ -368,7 +300,6 @@
           const isReady = order.status === 'Siap Diantar';
           const isPrep = order.status === 'Dalam Persiapan';
           const isIssue = order.status === 'Kendala Pengantaran';
-          const isDone = order.status === 'Selesai';
 
           let actionsHtml = '';
           if (isActive) {
@@ -424,17 +355,13 @@
               </div>
               <div class="order-card-body">
                 <div class="order-meta-row">
-                  <span class="order-id">${escapeHtml(order.id)} · ${escapeHtml(order.scheduleDate)}</span>
+                  <span class="order-id">${escapeHtml(order.id)}</span>
                   ${getStatusBadge(order.status)}
                 </div>
                 <h3 class="order-customer">${escapeHtml(order.customerName)}</h3>
                 <div class="order-address-row">
                   ${ICONS.pin}
                   <span>${escapeHtml(order.address)}</span>
-                </div>
-                <div class="order-phone-row">
-                  ${ICONS.phone}
-                  <span>${escapeHtml(order.phone)}</span>
                 </div>
                 <hr class="dashed-divider" />
                 <div class="order-summary-row">
@@ -448,18 +375,6 @@
                   <div class="updated-banner">
                     ${ICONS.alert.replace('width="26" height="26"', 'width="15" height="15" style="flex-shrink:0;margin-top:1px;"')}
                     <span><strong>Diperbarui Kasir (${escapeHtml(order.updatedByCashier.at)}):</strong> ${escapeHtml(order.updatedByCashier.note)}</span>
-                  </div>
-                ` : ''}
-                ${order.paymentStatus === 'cod' && !isDone ? `
-                  <div class="card-cod-note">
-                    ${ICONS.wallet}
-                    <span>Belum lunas - Sisa ${formatRupiah(order.remainingAmount)}</span>
-                  </div>
-                ` : ''}
-                ${isDone && order.completedAt ? `
-                  <div class="card-cod-note" style="background: var(--sage-50); border-color: var(--sage-400); color: var(--forest-600);">
-                    ${ICONS.check}
-                    <span>Selesai diantar pukul ${escapeHtml(order.completedAt)}</span>
                   </div>
                 ` : ''}
                 <div class="card-actions">${actionsHtml}</div>
@@ -576,10 +491,6 @@
       ` : ''}
 
       ${renderRouteMap(order, true)}
-
-      <a class="btn btn-secondary mb-12" href="${getGoogleMapsUrl(order.address)}" target="_blank" rel="noopener noreferrer">
-        ${ICONS.external} <span>Buka Lokasi di Google Maps</span>
-      </a>
 
       <!-- Section 01: Tujuan Pengantaran -->
       <section class="info-section-card" aria-label="Tujuan Pengantaran">
@@ -754,7 +665,7 @@
       </section>
 
       <div class="active-map-wrap">
-        ${renderRouteMap(order, true)}
+        ${renderRouteMap(order, false)}
         <a class="btn btn-secondary" href="${getGoogleMapsUrl(order.address)}" target="_blank" rel="noopener noreferrer">
           ${ICONS.external} <span>Buka Google Maps</span>
         </a>
