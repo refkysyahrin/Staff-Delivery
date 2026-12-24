@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Style Guide & Reusable Component — Doux Paradis (UCP 3)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      background: var(--cream-500);
+      color: var(--forest-900);
+      padding: 28px 20px 60px;
+    }
+    .sg-wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+    .sg-hero {
+      background: var(--forest-500);
+      color: var(--cream-50);
+      border-bottom: 4px solid var(--gold-500);
+      border-radius: 20px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .sg-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-300);
+      margin-bottom: 6px;
+    }
+    .sg-title {
+      font-family: var(--font-brand);
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+    .sg-sub {
+      font-size: 13.5px;
+      color: var(--sage-100);
+      line-height: 1.5;
+      max-width: 600px;
+    }
+    .sg-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-500);
+      color: var(--forest-900);
+      font-weight: 800;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .sg-section {
+      background: var(--cream-50);
+      border: 1.5px solid var(--cream-600);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-card);
+    }
+    .sg-sec-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--forest-500);
+      margin-bottom: 4px;
+    }
+    .sg-sec-desc {
+      font-size: 13px;
+      color: var(--cream-900);
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+    .sg-rationale-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .sg-rationale-card {
+      background: var(--cream-300);
+      border: 1px solid var(--cream-600);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .sg-rationale-card strong {
+      display: block;
+      font-size: 13px;
+      color: var(--forest-600);
+      margin-bottom: 4px;
+    }
+    .sg-rationale-card p {
+      font-size: 12.5px;
+      color: var(--cream-900);
+      line-height: 1.45;
+    }
+    .sg-color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .sg-swatch {
+      border: 1.5px solid var(--cream-600);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--cream-50);
+    }
+    .sg-swatch-box {
+      height: 78px;
+      display: flex;
+      align-items: flex-end;
+      padding: 8px 10px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .sg-swatch-info {
+      padding: 10px 12px;
+    }
+    .sg-swatch-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--forest-700);
+    }
+    .sg-swatch-hex {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sage-700);
+      margin: 2px 0;
+    }
+    .sg-swatch-role {
+      font-size: 11px;
+      color: var(--cream-900);
+      line-height: 1.35;
+    }
+    .sg-type-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .sg-type-table th, .sg-type-table td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--cream-500);
+      vertical-align: middle;
+    }
+    .sg-type-table th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cream-800);
+    }
+    .sg-comp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .sg-comp-box {
+      border: 1.5px dashed var(--cream-600);
+      background: var(--cream-200);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .sg-comp-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--sage-700);
+      margin-bottom: 12px;
+    }
+    .sg-flex-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sg-flex-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .sg-scale-strip {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+      margin-top: 12px;
+    }
+    .sg-scale-chip {
+      height: 36px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 800;
+    }
+    @media (max-width: 640px) {
+      .sg-scale-strip { grid-template-columns: repeat(5, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="sg-wrap">
+    <header class="sg-hero">
+      <div>
+        <div class="sg-kicker">UCP 3 · Kelompok GG MU · UX Desainer 3 (Refky Muhammad Syahrin · 20230140050)</div>
+        <h1 class="sg-title">Style Guide &amp; Reusable Component</h1>
+        <p class="sg-sub">Sistem desain resmi prototipe <strong>Staff Delivery — Patiseri Doux Paradis</strong> (SD01–SD03) berdasarkan palet warna identitas merek <code>Color_Pallete.zip</code> dan label Information Architecture UCP 1.</p>
+      </div>
+      <a href="index.html" class="sg-back">← Buka Prototipe</a>
+    </header>
+
+    <!-- Kesesuaian User, Device, Project -->
+    <section class="sg-section">
+      <h2 class="sg-sec-title">1. Prinsip Penyesuaian Desain (User, Device, Project)</h2>
+      <p class="sg-sec-desc">Mengikuti panduan UCP 3 slide 6, seluruh komponen dirancang agar sesuai dengan kebutuhan operasional di lapangan.</p>
+      <div class="sg-rationale-grid">
+        <div class="sg-rationale-card">
+          <strong>Sesuai User (Driver Delivery)</strong>
+          <p>Kontras teks tinggi (rasio WCAG AAA &gt; 12:1 pada kombinasi Forest Green <code>#1E3B2F</code> &amp; Cream <code>#FEFEFD</code>) agar mudah dibaca driver di luar ruangan dan saat terburu-buru.</p>
+        </div>
+        <div class="sg-rationale-card">
+          <strong>Sesuai Device (Smartphone)</strong>
+          <p>Area sentuh tombol minimal <strong>46 px</strong>, navigasi bawah 3 tab ramah ibu jari, serta *bottom sheet modal* untuk verifikasi, unggah foto bukti, dan laporan kendala.</p>
+        </div>
+        <div class="sg-rationale-card">
+          <strong>Sesuai Project (Doux Paradis)</strong>
+          <p>Warna Forest Green, Sage, Warm Gold, dan Cream selaras dengan identitas patiseri Prancis klasik; seluruh istilah mengikuti tabel *Labeling* di Laporan UCP 1.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Color Palette -->
+    <section class="sg-section">
+      <h2 class="sg-sec-title">2. Palet Warna &amp; Token</h2>
+      <p class="sg-sec-desc">Diambil langsung dari file <code>Color_Pallete.zip</code> ditambah warna semantik terharmonisasi untuk status kendala pengantaran.</p>
+      <div class="sg-color-grid">
+        <div class="sg-swatch">
+          <div class="sg-swatch-box" style="background:var(--forest-500);color:var(--cream-50);">Primary · AAA</div>
+          <div class="sg-swatch-info">
+            <div class="sg-swatch-name">Forest Green (500)</div>
+            <div class="sg-swatch-hex">#1E3B2F</div>
+            <div class="sg-swatch-role">Header, CTA utama, tab aktif, judul utama, border prioritas.</div>
+          </div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-swatch-box" style="background:var(--sage-500);color:var(--cream-50);">Secondary · AA</div>
+          <div class="sg-swatch-info">
+            <div class="sg-swatch-name">Sage Green (500)</div>
+            <div class="sg-swatch-hex">#7F8C6A</div>
+            <div class="sg-swatch-role">Status dalam pengantaran, aksen peta, upload zone, success surface.</div>
+          </div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-swatch-box" style="background:var(--gold-500);color:var(--forest-900);">Accent · Warm</div>
+          <div class="sg-swatch-info">
+            <div class="sg-swatch-name">Warm Gold (500)</div>
+            <div class="sg-swatch-hex">#C8B48A</div>
+            <div class="sg-swatch-role">Aksen prioritas, peringatan COD/belum lunas, badge update Kasir.</div>
+          </div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-swatch-box" style="background:var(--cream-500);color:var(--forest-900);border-bottom:1px solid var(--cream-600);">Background</div>
+          <div class="sg-swatch-info">
+            <div class="sg-swatch-name">Cream / Grey (500)</div>
+            <div class="sg-swatch-hex">#F5F0E6</div>
+            <div class="sg-swatch-role">Latar belakang utama aplikasi, permukaan lembut &amp; divider.</div>
+          </div>
+        </div>
+        <div class="sg-swatch">
+          <div class="sg-swatch-box" style="background:var(--issue-500);color:var(--cream-50);">Semantic Issue</div>
+          <div class="sg-swatch-info">
+            <div class="sg-swatch-name">Terracotta Muted</div>
+            <div class="sg-swatch-hex">#9A4432</div>
+            <div class="sg-swatch-role">Status Kendala Pengantaran, badge alert, label WAJIB.</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;font-size:11px;font-weight:800;color:var(--cream-800);text-transform:uppercase;letter-spacing:0.06em;">Skala Forest Green (50–900)</div>
+      <div class="sg-scale-strip">
+        <div class="sg-scale-chip" style="background:#e9ebea;color:#0d1914;">50</div>
+        <div class="sg-scale-chip" style="background:#b9c2bf;color:#0d1914;">100</div>
+        <div class="sg-scale-chip" style="background:#98a59f;color:#0d1914;">200</div>
+        <div class="sg-scale-chip" style="background:#687c74;color:#fefefd;">300</div>
+        <div class="sg-scale-chip" style="background:#4b6259;color:#fefefd;">400</div>
+        <div class="sg-scale-chip" style="background:#1e3b2f;color:#fefefd;">500</div>
+        <div class="sg-scale-chip" style="background:#1b362b;color:#fefefd;">600</div>
+        <div class="sg-scale-chip" style="background:#152a21;color:#fefefd;">700</div>
+        <div class="sg-scale-chip" style="background:#11201a;color:#fefefd;">800</div>
+        <div class="sg-scale-chip" style="background:#0d1914;color:#fefefd;">900</div>
+      </div>
+
+      <div style="margin-top:12px;font-size:11px;font-weight:800;color:var(--cream-800);text-transform:uppercase;letter-spacing:0.06em;">Skala Sage Green (50–900)</div>
+      <div class="sg-scale-strip">
+        <div class="sg-scale-chip" style="background:#f2f4f0;color:#353b2d;">50</div>
+        <div class="sg-scale-chip" style="background:#d7dbd1;color:#353b2d;">100</div>
+        <div class="sg-scale-chip" style="background:#c4caba;color:#353b2d;">200</div>
+        <div class="sg-scale-chip" style="background:#a9b29b;color:#353b2d;">300</div>
+        <div class="sg-scale-chip" style="background:#99a388;color:#353b2d;">400</div>
+        <div class="sg-scale-chip" style="background:#7f8c6a;color:#fefefd;">500</div>
+        <div class="sg-scale-chip" style="background:#747f60;color:#fefefd;">600</div>
+        <div class="sg-scale-chip" style="background:#5a634b;color:#fefefd;">700</div>
+        <div class="sg-scale-chip" style="background:#464d3a;color:#fefefd;">800</div>
+        <div class="sg-scale-chip" style="background:#353b2d;color:#fefefd;">900</div>
+      </div>
+
+      <div style="margin-top:12px;font-size:11px;font-weight:800;color:var(--cream-800);text-transform:uppercase;letter-spacing:0.06em;">Skala Warm Gold (50–900)</div>
+      <div class="sg-scale-strip">
+        <div class="sg-scale-chip" style="background:#faf8f3;color:#544c3a;">50</div>
+        <div class="sg-scale-chip" style="background:#eee8db;color:#544c3a;">100</div>
+        <div class="sg-scale-chip" style="background:#e6ddc9;color:#544c3a;">200</div>
+        <div class="sg-scale-chip" style="background:#dacdb1;color:#544c3a;">300</div>
+        <div class="sg-scale-chip" style="background:#d3c3a1;color:#544c3a;">400</div>
+        <div class="sg-scale-chip" style="background:#c8b48a;color:#0d1914;">500</div>
+        <div class="sg-scale-chip" style="background:#b6a47e;color:#0d1914;">600</div>
+        <div class="sg-scale-chip" style="background:#8e8062;color:#fefefd;">700</div>
+        <div class="sg-scale-chip" style="background:#6e634c;color:#fefefd;">800</div>
+        <div class="sg-scale-chip" style="background:#544c3a;color:#fefefd;">900</div>
+      </div>
+    </section>
+
+    <!-- Typography -->
+    <section class="sg-section">
+      <h2 class="sg-sec-title">3. Tipografi</h2>
+      <p class="sg-sec-desc">Menggunakan <strong>Playfair Display</strong> khusus untuk identitas merek <em>Doux Paradis</em> dan <strong>Plus Jakarta Sans</strong> untuk keterbacaan antarmuka mobile.</p>
+      <table class="sg-type-table">
+        <thead>
+          <tr>
+            <th>Peran</th>
+            <th>Spesifikasi</th>
+            <th>Contoh</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Brand Wordmark</strong></td>
+            <td>Playfair Display · 700 · 12.5–32 px</td>
+            <td style="font-family:var(--font-brand);font-size:22px;font-weight:700;color:var(--forest-500);">Doux Paradis</td>
+          </tr>
+          <tr>
+            <td><strong>Page Title (H1)</strong></td>
+            <td>Plus Jakarta Sans · 800 · 30 px</td>
+            <td style="font-size:24px;font-weight:800;color:var(--forest-500);">Daftar Pengantaran Hari Ini</td>
+          </tr>
+          <tr>
+            <td><strong>Section Heading</strong></td>
+            <td>Plus Jakarta Sans · 800 · 20 px</td>
+            <td style="font-size:18px;font-weight:800;color:var(--forest-500);">Antrean pengantaran</td>
+          </tr>
+          <tr>
+            <td><strong>Card Customer</strong></td>
+            <td>Plus Jakarta Sans · 800 · 20 px</td>
+            <td style="font-size:17px;font-weight:800;color:var(--forest-800);">Refky Muhammad Syahrin</td>
+          </tr>
+          <tr>
+            <td><strong>Body / Alamat</strong></td>
+            <td>Plus Jakarta Sans · 500–600 · 13 px</td>
+            <td style="font-size:13px;font-weight:600;color:var(--cream-900);">Jl. Mejing Lor, 04, Sleman, Yogyakarta</td>
+          </tr>
+          <tr>
+            <td><strong>Kicker / Label</strong></td>
+            <td>Plus Jakarta Sans · 700 · 11 px Uppercase</td>
+            <td style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--sage-700);">RUTE STAFF DELIVERY</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Reusable Components -->
+    <section class="sg-section">
+      <h2 class="sg-sec-title">4. Reusable Components</h2>
+      <p class="sg-sec-desc">Seluruh komponen menggunakan kelas CSS yang sama dengan <code>index.html</code> dan dipakai ulang di semua layar.</p>
+
+      <div class="sg-comp-grid">
+        <!-- Buttons -->
+        <div class="sg-comp-box">
+          <div class="sg-comp-label">Tombol Aksi (Min. Height 46 px)</div>
+          <div class="sg-flex-col">
+            <button type="button" class="btn btn-primary">Mulai Pengantaran →</button>
+            <button type="button" class="btn btn-sage">Buka Pengantaran →</button>
+            <button type="button" class="btn btn-secondary">Lihat Detail</button>
+            <button type="button" class="btn btn-outline-dashed">Laporkan Kendala</button>
+            <button type="button" class="btn btn-primary" disabled>Berhasil Diantar (Terkunci)</button>
+          </div>
+        </div>
+
+        <!-- Status Badges & Filter -->
+        <div class="sg-comp-box">
+          <div class="sg-comp-label">Status Badges (Sesuai UCP 1)</div>
+          <div class="sg-flex-wrap" style="margin-bottom:16px;">
+            <span class="status-badge status-badge--ready"><span class="status-dot"></span>Siap Diantar</span>
+            <span class="status-badge status-badge--active"><span class="status-dot"></span>Dalam Pengantaran</span>
+            <span class="status-badge status-badge--prep"><span class="status-dot"></span>Dalam Persiapan</span>
+            <span class="status-badge status-badge--done"><span class="status-dot"></span>Selesai</span>
+            <span class="status-badge status-badge--issue"><span class="status-dot"></span>Kendala Pengantaran</span>
+          </div>
+          <div class="sg-comp-label">Filter Counter Pills</div>
+          <div class="filter-grid-2">
+            <button type="button" class="filter-btn is-active"><span class="count-circle">5</span><span>Semua</span></button>
+            <button type="button" class="filter-btn"><span class="count-circle">3</span><span>Belum diantar</span></button>
+          </div>
+        </div>
+
+        <!-- Callouts & Checkbox -->
+        <div class="sg-comp-box">
+          <div class="sg-comp-label">Callout Pembayaran &amp; Verifikasi</div>
+          <div class="payment-callout payment-callout--cod" style="margin-bottom:10px;">
+            <div class="payment-callout-title">Pelunasan saat serah terima</div>
+            <div class="payment-callout-text">Pastikan <strong>Rp275.000</strong> diterima sebelum menyerahkan pesanan.</div>
+          </div>
+          <div class="payment-callout payment-callout--paid" style="margin-bottom:10px;">
+            <div class="payment-callout-title">Lunas diverifikasi Kasir</div>
+            <div class="payment-callout-text">Staff Delivery tidak perlu menagih pembayaran.</div>
+          </div>
+          <label class="checkbox-card is-checked" style="margin-bottom:0;">
+            <input type="checkbox" checked readonly />
+            <span>Jumlah box dan identitas kemasan sudah sesuai</span>
+          </label>
+        </div>
+
+        <!-- Order Card -->
+        <div class="sg-comp-box">
+          <div class="sg-comp-label">Kartu Antrean Pengantaran</div>
+          <article class="order-card is-priority" style="margin-top:8px;">
+            <div class="priority-badge">Prioritas Pengantaran</div>
+            <div class="order-card-top">
+              <div class="urutan-box">
+                <span class="urutan-label">Urutan</span>
+                <span class="urutan-num">01</span>
+              </div>
+              <div class="jam-box">
+                <div>
+                  <div class="jam-label">Jam Antar</div>
+                  <div class="jam-val">09.30</div>
+                </div>
+              </div>
+            </div>
+            <div class="order-card-body">
+              <div class="order-meta-row">
+                <span class="order-id">PSN-0234</span>
+                <span class="status-badge status-badge--ready"><span class="status-dot"></span>Siap Diantar</span>
+              </div>
+              <h3 class="order-customer">Refky Muhammad Syahrin</h3>
+              <div class="order-address-row"><span>Jl. Mejing Lor, 04, Sleman, Yogyakarta</span></div>
+              <hr class="dashed-divider" />
+              <div class="order-summary-row">
+                <span>Paket B 20 box</span>
+                <span class="distance-pill">5,2 km</span>
+              </div>
+              <button type="button" class="btn btn-primary">Mulai Pengantaran →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
